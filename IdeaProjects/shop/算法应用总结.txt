@@ -1,0 +1,96 @@
+=== 项目算法应用总结 ===
+
+1. **排序算法**
+   - 应用场景：用户价值分析排行榜、商品销量排序
+   - 代码位置：AdvancedAdminService.java 第100-120行
+   - 核心代码：
+     ```java
+     List<UserValue> sortedUsers = userValues.stream()
+             .sorted(Comparator.comparingDouble(UserValue::getTotalSpent).reversed())
+             .collect(Collectors.toList());
+     ```
+   - 说明：使用Stream API的sorted方法结合Comparator实现降序排序
+
+2. **查找算法**
+   - 应用场景：商品查找、优惠券验证、用户登录验证
+   - 代码位置：UserService.java 第80-100行
+   - 核心代码：
+     ```java
+     Optional<Good> targetGoodOpt = goodList.stream()
+             .filter(g -> g.getId() == goodId)
+             .findFirst();
+     ```
+   - 说明：使用Stream API的filter和findFirst方法实现高效查找
+
+3. **哈希算法**
+   - 应用场景：用户登录密码验证、数据存储索引
+   - 代码位置：UserService.java 第30-50行
+   - 核心代码：
+     ```java
+     Optional<User> userOpt = userList.stream()
+             .filter(u -> u.getUsername().equals(username) && u.getPassword().equals(password))
+             .findFirst();
+     ```
+   - 说明：使用字符串equals方法进行哈希比较
+
+4. **贪心算法**
+   - 应用场景：优惠券自动匹配、最优价格计算
+   - 代码位置：PricingService.java 第40-60行
+   - 核心代码：
+     ```java
+     public Coupon findBestCoupon(double total, List<Coupon> coupons) {
+         return coupons.stream()
+                 .filter(c -> c.isValid(total))
+                 .max(Comparator.comparingDouble(c -> calculateSavings(total, c)))
+                 .orElse(null);
+     }
+     ```
+   - 说明：通过比较优惠券节省金额选择最优优惠券
+
+5. **动态规划**
+   - 应用场景：购物车价格计算、订单金额统计
+   - 代码位置：PricingService.java 第20-30行
+   - 核心代码：
+     ```java
+     public double calculateOriginalTotal(List<ShopCartItem> items) {
+         return items.stream()
+                 .mapToDouble(item -> item.getPrice() * item.getQuantity())
+                 .sum();
+     }
+     ```
+   - 说明：通过累加商品价格计算总价
+
+6. **随机算法**
+   - 应用场景：订单ID生成、优惠券代码生成
+   - 代码位置：UserService.java 第165行
+   - 核心代码：
+     ```java
+     String orderId = "ORD-" + UUID.randomUUID().toString().substring(0, 8);
+     ```
+   - 说明：使用UUID生成随机唯一标识符
+
+7. **并行算法**
+   - 应用场景：大数据量订单处理、多维度数据分析
+   - 代码位置：AdvancedAdminService.java 第50-70行
+   - 核心代码：
+     ```java
+     double totalRevenue = orders.parallelStream()
+             .mapToDouble(Order::getFinalPrice)
+             .sum();
+     ```
+   - 说明：使用parallelStream实现并行数据处理
+
+8. **状态机算法**
+   - 应用场景：订单状态管理、优惠券使用状态管理
+   - 代码位置：Coupon.java 第20-30行
+   - 核心代码：
+     ```java
+     public void setUsed(boolean used) {
+         this.isUsed = used;
+     }
+     
+     public boolean isUsed() {
+         return isUsed;
+     }
+     ```
+   - 说明：通过状态字段管理优惠券使用状态
